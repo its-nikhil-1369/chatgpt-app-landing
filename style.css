@@ -1,0 +1,146 @@
+:root {
+    --primary-color: #667eea;
+    --secondary-color: #764ba2;
+    --accent-color: #ffffff;
+    --text-dark: #333333;
+    --text-light: #ffffff;
+    --bg-light: #f8f9fa;
+    --gradient-main: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+}
+
+/* Global Styles */
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-dark);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--secondary-color);
+}
+
+/* Navbar */
+.navbar {
+    background: var(--gradient-main) !important;
+    /* Override bootstrap bg-dark */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 1rem 0;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    color: var(--text-light) !important;
+}
+
+.navbar-brand img {
+    height: 40px;
+    width: auto;
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.8) !important;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--text-light) !important;
+}
+
+/* Jumbotron (Hero Section) */
+.jumbotron-custom {
+    background: var(--gradient-main);
+    min-height: 80vh;
+    padding-top: 80px;
+    /* Offset for fixed navbar */
+    position: relative;
+    overflow: hidden;
+}
+
+.jumbotron-custom::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('https://source.unsplash.com/random/1920x1080/?technology') no-repeat center center/cover;
+    opacity: 0.15;
+    z-index: 0;
+}
+
+.jumbotron-custom .container {
+    position: relative;
+    z-index: 1;
+}
+
+.jumbotron-custom h1,
+.jumbotron-custom p {
+    color: var(--text-light);
+}
+
+/* Cards */
+.hover-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: none;
+}
+
+.hover-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(118, 75, 162, 0.15) !important;
+}
+
+.icon-box {
+    height: 80px;
+    width: 80px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: rgba(102, 126, 234, 0.1);
+    color: var(--primary-color);
+    transition: all 0.3s ease;
+}
+
+.hover-card:hover .icon-box {
+    background: var(--gradient-main);
+    color: var(--text-light);
+}
+
+/* Buttons */
+.btn-primary {
+    background: var(--text-light);
+    color: var(--secondary-color);
+    border: none;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    background-color: var(--bg-light);
+    transform: scale(1.05);
+    color: var(--primary-color);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Footer */
+footer {
+    background: #1a1a1a !important;
+    /* Darker footer */
+}
+
+footer a {
+    transition: color 0.3s ease;
+}
+
+footer a:hover {
+    color: var(--primary-color) !important;
+}
